@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coordenadas — Mini-Mapa GPS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="eyebrow">Projeto de Aula · Geolocalização</div>
+        <h1>Coordenadas atuais</h1>
+        <p class="subtitle">
+            Sua posição em tempo real, salva localmente. Arraste o papel até a lixeira para apagar o registro.
+        </p>
+    </header>
+
+    <main>
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-title"><span class="live-dot" id="live-dot"></span>GPS</span>
+                <span class="panel-title" id="accuracy-label">— m</span>
+            </div>
+
+            <div class="coord-row">
+                <span class="coord-label">Latitude</span>
+                <span class="coord-value" id="lat-value">—</span>
+            </div>
+
+            <div class="coord-row">
+                <span class="coord-label">Longitude</span>
+                <span class="coord-value" id="lng-value">—</span>
+            </div>
+
+            <div class="status-line" id="status-line">
+                Toque em "Registrar posição" para capturar sua localização.
+            </div>
+
+            <div class="last-known" id="last-known"></div>
+
+            <button id="refresh-btn">Registrar posição</button>
+        </div>
+    </main>
+
+    <div class="desk-item" id="paper" draggable="true" title="Arraste até a lixeira para apagar o registro salvo">📄</div>
+    <div class="desk-hint" id="paper-hint">arraste</div>
+
+    <div class="desk-item" id="trash" title="Solte o papel aqui">🗑️</div>
+    <div class="desk-hint" id="trash-hint">apagar</div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
